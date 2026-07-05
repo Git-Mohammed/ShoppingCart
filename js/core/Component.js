@@ -3,6 +3,8 @@ import { $ } from '../utils/helpers.js'; // استدعاء دالة الاختي
 export default class Component {
     constructor(parentElementSelector) {
         // نستخدم دالة الاختيار المساعدة $
+        console.log("Searching for:", this.parentElementSelector);
+        this.parentElementSelector = parentElementSelector; // تأكد من وجود هذا السطر!
         this.parentElement = $(parentElementSelector);
     }
 

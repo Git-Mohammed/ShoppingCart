@@ -1,0 +1,51 @@
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+
+.header {
+    background-color:var(--primary-color);
+    padding: 10px 0;
+    width: 100%;
+    
+}
+
+
+
+.header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+}
+
+.header .navbar .nav-links {
+
+    width: 60%;
+}
+.header .navbar .nav-links, .auth-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+
+}
+
+.header .navbar .brand {
+    font-size: 32px;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.header .navbar .nav-links li a {
+    text-decoration: none;
+    display: block;
+    color: var(--text-color);
+    min-width: 80px;
+    padding: 5px;
+    background-color: var(--secondary-color);
+    margin: 0 5px;
+    border-radius: 5px;
+    text-align: center;
+}

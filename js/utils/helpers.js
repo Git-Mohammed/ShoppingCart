@@ -26,8 +26,15 @@ export const $ = (selector, parent = document) => parent.querySelector(selector)
 export const $$ = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
 
 /**
- * Executes a callback function when the DOM is fully loaded.
- * @param {Function} callback - The function to execute.
+ * Executes a callback when the DOM is ready.
+ * 
+ * Logic:
+ * - If the document is already in an interactive or complete state,
+ *   the DOM is safe to manipulate, so we execute immediately.
+ * - If the document is still 'loading', we wait for the 
+ *   'DOMContentLoaded' event, which fires as soon as the HTML is parsed.
+ * 
+ * @param {Function} callback - The function to run once the DOM is ready.
  */
 export const onReady = (callback) => {
     if (document.readyState !== 'loading') {
