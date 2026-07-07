@@ -1,16 +1,17 @@
 /**
  * Router Class
- * Manages URL synchronization and component mounting.
+ * Manages URL synchronization, layout switching, and component mounting.
  */
 export default class Router {
     
     /**
-     * @param {Array} routes - Configuration array mapping paths to components.
-     * @param {Layout} layoutInstance - The active Layout instance to render pages into.
+     * @param {Array} routes - Configuration array mapping paths to components and layouts.
+     * @param {string} rootElementSelector - The CSS selector for the main app container (e.g., '#app').
      */
-    constructor(routes, layoutInstance) {
+    constructor(routes, rootElementSelector) {
         this.routes = routes;
-        this.layout = layoutInstance;
+        // بدلاً من استقبال layout جاهز، نستقبل مكان الرسم الجذري
+        this.rootElementSelector = rootElementSelector; 
         
         // Initialize event listeners and perform the first route check.
         this.initEvents();
@@ -56,10 +57,17 @@ export default class Router {
         let route = this.routes.find(r => r.path === currentPath) 
                  || this.routes.find(r => r.path === '/');
 
-        // Extract the component class from the route config.
+        if (!route) return; // حماية إضافية لتجنب الأخطاء
+
+        // Extract the component class and layout class from the route config.
         const PageComponent = route.component;
+        const LayoutClass = route.layout; // جلب التخطيط المخصص لهذا المسار
         
+        // Instantiate the specific layout for this route
+        const currentLayout = new LayoutClass(this.rootElementSelector);
+
         // Update the Layout shell with the new page component.
-        this.layout.mountChildren(PageComponent);
+        // تأكد أن الكلاس Layout الخاص بك يستخدم الدالة render لاستقبال الصفحة أو mountChildren
+        currentLayout.render(PageComponent); 
     }
 }

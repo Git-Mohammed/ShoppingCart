@@ -1,5 +1,5 @@
 import Component from '../core/Component.js';
-import Navbar from "./Navbar.js";
+import Navbar from "../components/Navbar.js";
 
 /**
  * Layout Class

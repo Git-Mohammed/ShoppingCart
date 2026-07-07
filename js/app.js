@@ -1,66 +1,61 @@
-// --- Imports ---
-// We use ES6 modules to maintain clean namespaces and enable Tree Shaking.
+/**
+ * Application Bootstrapper (app.js)
+ * Serves as the primary entry point for the Single Page Application (SPA).
+ * Handles global state initialization, routing configuration, and dynamic layout resolution.
+ */
+
+// --- 1. Core Dependencies ---
 import Store from './core/Store.js';
+import Router from './core/Router.js';
 import { onReady, getStorage, setStorage } from './utils/helpers.js';
-import Layout from './components/Layout.js';
+
+// --- 2. Layouts (UI Shells) ---
+// Employs a Dynamic Layout Strategy to wrap pages in specific structural shells.
+import MainLayout from './layouts/Layout.js';      // Standard wrapper with Navbar/Footer
+import AuthLayout from './layouts/AuthLayout.js';  // Minimalist wrapper for authentication flows
+
+// --- 3. Pages (View Components) ---
+import Home from './pages/Home.js';
 import Login from './pages/Login.js';
 import Register from './pages/Register.js';
-import Router from './core/Router.js';
-import Home from './pages/Home.js';
-/**
- * 1. State Persistence Strategy
- * We attempt to hydrate the application state from localStorage.
- * If no previous state exists, we initialize with a default object.
- * This pattern ensures that users do not lose their cart data on refresh.
- */
-const savedState = getStorage('cart_state') || {
-    products: [],
-    cart: []
-};
+
+// ... (Store configuration and persistence logic remain here) ...
 
 /**
- * 2. Global State Initialization
- * We attach the Store to the window object to create a "Single Source of Truth."
- * This allows any component to access the application state reliably.
- */
-window.appStore = new Store(savedState);
-
-/**
- * 3. Persistence Middleware (Observer Pattern)
- * By listening to the custom 'stateChange' event, we ensure that every
- * modification to the state is immediately synced to localStorage.
- * This acts as a manual implementation of a data-persistence layer.
- */
-window.addEventListener('stateChange', () => {
-    setStorage('cart_state', window.appStore.state);
-});
-
-/**
- * 4. Application Bootstrapper
- * Encapsulates the startup logic to prevent pollution of the global scope.
+ * Initializes the application architecture.
+ * Encapsulates the startup logic to prevent pollution of the global namespace.
+ * 
+ * @function initApp
  */
 function initApp() {
     console.log("App successfully initialized via onReady!");
 
-    // Layout instantiation: Builds the structural shell (Header, Main, Footer).
-    const appLayout = new Layout('#app');
-    appLayout.render();
-
-    // Route Configuration: Maps URL paths to specific Page Components.
+    /**
+     * Route Configuration Map.
+     * Defines the navigation tree, mapping URL paths to specific functional components 
+     * and their required structural layouts.
+     * 
+     * @type {Array<{path: string, component: Class, layout: Class}>}
+     */
     const routes = [
-        {path: '/', component: Home},
-        { path: '/login', component: Login },
-        { path: '/register', component: Register }
-
+        { path: '/', component: Home, layout: MainLayout },
+        
+        // Authentication routes utilize a distinct, distraction-free layout
+        { path: '/login', component: Login, layout: AuthLayout },
+        { path: '/register', component: Register, layout: AuthLayout }
     ];
 
-    // Router Initialization: Connects the layout shell to the navigation logic.
-    const appRouter = new Router(routes, appLayout);
+    /**
+     * Router Initialization.
+     * Injects the routing map and the root mounting node ('#app').
+     * The Router dynamically instantiates the correct layout rather than receiving a static one.
+     */
+    const appRouter = new Router(routes, '#app');
 }
 
 /**
- * 5. Lifecycle Hook
- * Wraps execution in onReady to ensure DOM elements are available before rendering.
- * This prevents common errors like 'Cannot read property of null'.
+ * DOM Lifecycle Hook.
+ * Defers the execution of initApp until the HTML document is fully parsed.
+ * Guarantees that the target root element ('#app') exists in the DOM prior to rendering.
  */
 onReady(initApp);

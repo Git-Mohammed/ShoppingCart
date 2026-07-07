@@ -1,51 +1,53 @@
+
+/* --- Container --- */
 .container {
-    width: 80%;
+    width: 90%; /* مرونة أكبر للشاشات الصغيرة */
+    max-width: 1200px;
     margin: 0 auto;
 }
 
-
+/* --- Header --- */
 .header {
-    background-color:var(--primary-color);
-    padding: 10px 0;
+    background-color: var(--bg-color);
+    padding: 1rem 0;
     width: 100%;
-    
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* إضافة ظل خفيف للمسة احترافية */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-
-
-.header .navbar {
+.navbar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    color: var(--text-color);
+    align-items: right;
 }
 
-.header .navbar .nav-links {
-
-    width: 60%;
+.brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: -0.5px;
 }
-.header .navbar .nav-links, .auth-links {
+
+/* --- Nav Links --- */
+.nav-links {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    gap: 10px; /* التخلص من width الثابت واستخدام gap */
     list-style: none;
-
 }
 
-.header .navbar .brand {
-    font-size: 32px;
-    color: var(--text-color);
+.nav-links li a {
     text-decoration: none;
+    color: var(--text-color);
+    padding: 8px 16px;
+    border-radius: 8px; /* زوايا دائرية أكثر */
+    font-weight: 500;
+    transition: all 0.3s ease; /* حركة ناعمة */
 }
 
-.header .navbar .nav-links li a {
-    text-decoration: none;
-    display: block;
-    color: var(--text-color);
-    min-width: 80px;
-    padding: 5px;
+.nav-links li a:hover {
     background-color: var(--secondary-color);
-    margin: 0 5px;
-    border-radius: 5px;
-    text-align: center;
+    color: var(--primary-color);
 }
